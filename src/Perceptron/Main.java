@@ -207,7 +207,7 @@ public class Main extends javax.swing.JFrame {
             
             if (minSil > maxSil) {
                 javax.swing.JOptionPane.showMessageDialog(this, 
-                    "❌ Error: El mínimo de sílabas no puede ser mayor al máximo", 
+                    "Error: El mínimo de sílabas no puede ser mayor al máximo", 
                     "Error de Configuración", 
                     javax.swing.JOptionPane.ERROR_MESSAGE);
                 return;
@@ -215,7 +215,7 @@ public class Main extends javax.swing.JFrame {
             
             if (cantidad <= 0 || minSil <= 0 || maxSil <= 0) {
                 javax.swing.JOptionPane.showMessageDialog(this, 
-                    "❌ Error: Todos los valores deben ser mayores a 0", 
+                    "Error: Todos los valores deben ser mayores a 0", 
                     "Error de Configuración", 
                     javax.swing.JOptionPane.ERROR_MESSAGE);
                 return;
@@ -252,10 +252,10 @@ public class Main extends javax.swing.JFrame {
         textArea.setFont(new java.awt.Font("Monospaced", java.awt.Font.PLAIN, 12));
         
         if (encontrado) {
-            textArea.append("\n\n🎉 ¡PALABRA OBJETIVO ENCONTRADA! 🎉\n");
+            textArea.append("\n\n ¡PALABRA ENCONTRADA! \n");
             textArea.append("La neurona ha aprendido exitosamente los patrones.");
         } else {
-            textArea.append("\n\nℹ️ La palabra objetivo no fue generada en esta iteración.");
+            textArea.append("\n\nℹ️ La palabra no encontrada.");
             textArea.append("\nPuedes intentar con más palabras o revisar el entrenamiento.");
         }
         

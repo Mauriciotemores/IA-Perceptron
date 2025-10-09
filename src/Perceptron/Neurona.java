@@ -125,7 +125,7 @@ public class Neurona {
         log.append("=== GENERANDO ").append(cantidad).append(" PALABRAS ===\n");
         log.append("Objetivo: '").append(objetivo).append("'\n");
         log.append("Configuración: ").append(cantidad).append(" palabras, ")
-           .append(minSil).append("-").append(maxSil).append(" sílabas\n\n");
+           .append(minSil).append("-").append(maxSil).append(" silabas\n\n");
 
         for (int i = 0; i < cantidad; i++) {
             int silabas = minSil + rnd.nextInt(Math.max(1, (maxSil - minSil + 1)));
