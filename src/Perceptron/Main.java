@@ -7,9 +7,14 @@ package Perceptron;
 public class Main extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Main.class.getName());
+    private Neurona neurona;
+    private String[] X = {"b","c","d","f","g","h","j","k","l","m","n","p","q","r","s","t","v","w","x","y","z"};
+    private String[] W = {"a","e","i","o","u"};
+    private int contador = 1;
 
     public Main() {
         initComponents();
+        neurona = new Neurona(X, W);
     }
 
     /**
@@ -21,21 +26,258 @@ public class Main extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jTextPalabrabuscar = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
+        jButtonEntrenar = new javax.swing.JButton();
+        jButtonGenerar = new javax.swing.JButton();
+        jLabel3 = new javax.swing.JLabel();
+        jTextFieldCantidad = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jTextFieldMinSilabas = new javax.swing.JTextField();
+        jTextFieldMaxSilabas = new javax.swing.JTextField();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jLabel1.setText("Palabra a Buscar");
+
+        jTextPalabrabuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextPalabrabuscarActionPerformed(evt);
+            }
+        });
+
+        jLabel2.setText("Configuracion");
+
+        jButtonEntrenar.setText("Entrenar");
+        jButtonEntrenar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonEntrenarActionPerformed(evt);
+            }
+        });
+
+        jButtonGenerar.setText("Generar");
+        jButtonGenerar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonGenerarActionPerformed(evt);
+            }
+        });
+
+        jLabel3.setText("Cantidad de palabras a Generar");
+
+        jTextFieldCantidad.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextFieldCantidadActionPerformed(evt);
+            }
+        });
+
+        jLabel4.setText("Minimo de Silabas");
+
+        jLabel5.setText("Maximo de Silabas");
+
+        jTextFieldMinSilabas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextFieldMinSilabasActionPerformed(evt);
+            }
+        });
+
+        jTextFieldMaxSilabas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextFieldMaxSilabasActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(22, 22, 22)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel2)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel1)
+                                .addGap(33, 33, 33)
+                                .addComponent(jTextPalabrabuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel3)))
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                            .addGap(88, 88, 88)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(jPanel1Layout.createSequentialGroup()
+                                    .addComponent(jLabel5)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jTextFieldMaxSilabas, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(jPanel1Layout.createSequentialGroup()
+                                    .addComponent(jLabel4)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jTextFieldMinSilabas, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                            .addGap(69, 69, 69)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(jTextFieldCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(jPanel1Layout.createSequentialGroup()
+                                    .addComponent(jButtonEntrenar)
+                                    .addGap(74, 74, 74)
+                                    .addComponent(jButtonGenerar))))))
+                .addContainerGap(92, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(34, 34, 34)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jTextPalabrabuscar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(40, 40, 40)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButtonEntrenar)
+                    .addComponent(jButtonGenerar))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE)
+                .addComponent(jLabel2)
+                .addGap(24, 24, 24)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(jTextFieldCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(jTextFieldMinSilabas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5)
+                    .addComponent(jTextFieldMaxSilabas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(7, 7, 7))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jTextPalabrabuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextPalabrabuscarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextPalabrabuscarActionPerformed
+
+    private void jButtonEntrenarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonEntrenarActionPerformed
+        String palabra = jTextPalabrabuscar.getText().trim();
+        if (!palabra.isEmpty()) {
+            if (!palabra.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ]+")) {
+                javax.swing.JOptionPane.showMessageDialog(this, 
+                    "Error: La palabra solo puede contener letras\n" +
+                    "Caracteres permitidos: A-Z, a-z, áéíóú, ñ", 
+                    "Error de Entrada", 
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            neurona.entrenamiento(palabra);
+            javax.swing.JOptionPane.showMessageDialog(this, 
+                "Entrenamiento completado para: '" + palabra + "'\n\n" +
+                "La neurona ha aprendido los patrones silábicos de esta palabra.\n" +
+                "Ahora puedes generar palabras similares.", 
+                "Entrenamiento Exitoso", 
+                javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, 
+                "Error: Escribe una palabra para entrenar", 
+                "Campo Vacío", 
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_jButtonEntrenarActionPerformed
+
+    private void jButtonGenerarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonGenerarActionPerformed
+         try {
+            int cantidad = Integer.parseInt(jTextFieldCantidad.getText());
+            int minSil = Integer.parseInt(jTextFieldMinSilabas.getText());
+            int maxSil = Integer.parseInt(jTextFieldMaxSilabas.getText());
+            
+            if (minSil > maxSil) {
+                javax.swing.JOptionPane.showMessageDialog(this, 
+                    "❌ Error: El mínimo de sílabas no puede ser mayor al máximo", 
+                    "Error de Configuración", 
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            if (cantidad <= 0 || minSil <= 0 || maxSil <= 0) {
+                javax.swing.JOptionPane.showMessageDialog(this, 
+                    "❌ Error: Todos los valores deben ser mayores a 0", 
+                    "Error de Configuración", 
+                    javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            if (neurona.getObjetivo() == null || neurona.getObjetivo().isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this, 
+                    "️ Primero debes entrenar con una palabra objetivo\n" +
+                    "Ingresa una palabra y haz clic en 'Entrenar'", 
+                    "Entrenamiento Requerido", 
+                    javax.swing.JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            
+            int resultado = neurona.alimentar(cantidad, minSil, maxSil, contador);
+            
+            mostrarResultadosEnDialogo(neurona.getNET(), resultado == 1);
+            
+            contador += cantidad;
+            
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, 
+                "Error: Ingresa valores numéricos válidos en todos los campos", 
+                "Error de Entrada", 
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_jButtonGenerarActionPerformed
+
+    private void mostrarResultadosEnDialogo(String resultados, boolean encontrado) {
+        javax.swing.JTextArea textArea = new javax.swing.JTextArea(20, 68);
+        textArea.setText(resultados);
+        textArea.setEditable(false);
+        textArea.setCaretPosition(0); 
+        textArea.setFont(new java.awt.Font("Monospaced", java.awt.Font.PLAIN, 12));
+        
+        if (encontrado) {
+            textArea.append("\n\n🎉 ¡PALABRA OBJETIVO ENCONTRADA! 🎉\n");
+            textArea.append("La neurona ha aprendido exitosamente los patrones.");
+        } else {
+            textArea.append("\n\nℹ️ La palabra objetivo no fue generada en esta iteración.");
+            textArea.append("\nPuedes intentar con más palabras o revisar el entrenamiento.");
+        }
+        
+        javax.swing.JScrollPane scrollPane = new javax.swing.JScrollPane(textArea);
+        
+        javax.swing.JOptionPane.showMessageDialog(this, 
+            scrollPane, 
+            "Resultados de Generación - Perceptrón", 
+            encontrado ? javax.swing.JOptionPane.INFORMATION_MESSAGE : javax.swing.JOptionPane.PLAIN_MESSAGE);
+    }
+    
+    private void jTextFieldCantidadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldCantidadActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextFieldCantidadActionPerformed
+
+    private void jTextFieldMinSilabasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldMinSilabasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextFieldMinSilabasActionPerformed
+
+    private void jTextFieldMaxSilabasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldMaxSilabasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextFieldMaxSilabasActionPerformed
 
     /**
      * @param args the command line arguments
@@ -63,5 +305,17 @@ public class Main extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButtonEntrenar;
+    private javax.swing.JButton jButtonGenerar;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JTextField jTextFieldCantidad;
+    private javax.swing.JTextField jTextFieldMaxSilabas;
+    private javax.swing.JTextField jTextFieldMinSilabas;
+    private javax.swing.JTextField jTextPalabrabuscar;
     // End of variables declaration//GEN-END:variables
 }

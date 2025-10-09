@@ -22,62 +22,83 @@ public class Neurona {
         this.W = W;
         this.NET = "";
         this.array_nombre = new char[50];
+        inicializarParesCV();
+    }
+
+    private void inicializarParesCV() {
+        for (String c : X) {
+            for (String v : W) {
+                String par = c + v;
+                paresCV.add(par);
+                freqCV.put(par, 1);
+            }
+        }
     }
 
     private static boolean esVocal(char c) {
         return "aeiouáéíóú".indexOf(Character.toLowerCase(c)) >= 0;
     }
+    
     private static boolean esConsonante(char c) {
         char l = Character.toLowerCase(c);
         return l >= 'a' && l <= 'z' && !esVocal(l);
     }
+    
     private static String limpiar(String s) {
         return s == null ? "" : s.trim().toLowerCase();
     }
 
     public void entrenamiento(String nombre) {
         this.NET = "";
-        this.paresCV.clear();
-        this.freqCV.clear();
+        this.objetivo = limpiar(nombre);
+
+        for (String par : paresCV) {
+            freqCV.put(par, 1);
+        }
 
         String limpio = limpiar(nombre);
-        this.objetivo = limpio;
-
         Arrays.fill(this.array_nombre, '\0');
         for (int i = 0; i < Math.min(limpio.length(), this.array_nombre.length); i++) {
             this.array_nombre[i] = limpio.charAt(i);
         }
 
-        for (String c : X) {
-            for (String v : W) {
-                String par = c + v;
-                paresCV.add(par);
-                freqCV.put(par, 1); 
+        char[] ch = limpio.toCharArray();
+        for (int i = 0; i < ch.length - 1; i++) {
+            if (esConsonante(ch[i]) && esVocal(ch[i + 1])) {
+                String par = "" + ch[i] + ch[i + 1];
+                if (paresCV.contains(par)) {
+                    freqCV.put(par, freqCV.getOrDefault(par, 1) + 15);
+                }
             }
-    }
-
-    char[] ch = limpio.toCharArray();
-    for (int i = 0; i < ch.length - 1; i++) {
-        if (esConsonante(ch[i]) && esVocal(ch[i + 1])) {
-            String par = "" + ch[i] + ch[i + 1];
-            freqCV.put(par, freqCV.getOrDefault(par, 1) + 20); 
         }
     }
-}
 
 
     private String elegirParCV() {
+        List<String> paresList = new ArrayList<>(paresCV);
         int total = 0;
-        for (String p : paresCV) total += freqCV.getOrDefault(p, 1);
-        int tiro = rnd.nextInt(Math.max(1, total)) + 1;
-        int acum = 0;
-        for (String p : paresCV) {
-            acum += freqCV.getOrDefault(p, 1);
-            if (tiro <= acum) return p;
+        for (String p : paresList) {
+            total += freqCV.getOrDefault(p, 1);
         }
-        // Fallback
+        
+        if (total == 0) {
+            int idx = rnd.nextInt(paresList.size());
+            return paresList.get(idx);
+        }
+        
+        int tiro = rnd.nextInt(total);
+        int acum = 0;
+        for (String p : paresList) {
+            acum += freqCV.getOrDefault(p, 1);
+            if (tiro < acum) {
+                return p;
+            }
+
         int idx = rnd.nextInt(paresCV.size());
         return new ArrayList<>(paresCV).get(idx);
+        }
+        
+        return paresList.get(rnd.nextInt(paresList.size()));
     }
 
     private String generarPalabra(int silabas) {
@@ -88,14 +109,23 @@ public class Neurona {
         return sb.toString();
     }
 
-    String getObjetivo() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public String getObjetivo() {
+        return objetivo;
+    }
+    
+    public String getNET() {
+        return NET;
     }
     
     public int alimentar(int cantidad, int minSil, int maxSil, int contadorInicial) {
         StringBuilder log = new StringBuilder();
         int encontrado = 0;
         int contador = contadorInicial;
+
+        log.append("=== GENERANDO ").append(cantidad).append(" PALABRAS ===\n");
+        log.append("Objetivo: '").append(objetivo).append("'\n");
+        log.append("Configuración: ").append(cantidad).append(" palabras, ")
+           .append(minSil).append("-").append(maxSil).append(" sílabas\n\n");
 
         for (int i = 0; i < cantidad; i++) {
             int silabas = minSil + rnd.nextInt(Math.max(1, (maxSil - minSil + 1)));
@@ -104,10 +134,10 @@ public class Neurona {
             boolean esObjetivo = palabra.equals(objetivo);
             if (esObjetivo) encontrado = 1;
 
-            log.append(palabra)
-               .append("    Linea de concatenacion - ")
-               .append(contador);
-            if (esObjetivo) log.append(" Encontrado");
+            log.append(String.format("%3d: %-12s", contador, palabra));
+            if (esObjetivo) {
+                log.append(" *** ENCONTRADO ***");
+            }
             log.append("\n");
 
             contador++;
