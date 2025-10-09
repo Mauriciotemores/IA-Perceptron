@@ -4,17 +4,10 @@
  */
 package Perceptron;
 
-/**
- *
- * @author tekie
- */
 public class Main extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Main.class.getName());
 
-    /**
-     * Creates new form Main
-     */
     public Main() {
         initComponents();
     }
